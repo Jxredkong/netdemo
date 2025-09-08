@@ -1,0 +1,18 @@
+{
+  "name": "netdemo-ts",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "tsc -p .",
+    "start": "node dist/main.js",
+    "send": "node dist/send.js"
+  },
+  "dependencies": {
+    "nats": "^2.21.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.5.0",
+    "typescript": "^5.5.4"
+  }
+}

@@ -1,0 +1,26 @@
+version: "3.9"
+
+services:
+  nats:
+    image: nats:2
+    command: ["-js"]
+    ports:
+      - "4222:4222"
+      - "8222:8222"
+    healthcheck:
+      disable: true
+
+  worker:
+    build: ./app
+    environment:
+      - NATS_URL=nats://nats:4222
+    depends_on:
+      - nats
+
+  tools:
+    build: ./app
+    command: ["sh", "-c", "sleep infinity"]
+    environment:
+      - NATS_URL=nats://nats:4222
+    depends_on:
+      - nats
